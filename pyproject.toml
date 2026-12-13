@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalgate"
+version = "0.1.0"
+description = "CI gate for prompt and model regressions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sidharth Sahoo" }]
+dependencies = ["PyYAML==6.0.3"]
+
+[project.scripts]
+evalgate = "evalgate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["evalgate*"]

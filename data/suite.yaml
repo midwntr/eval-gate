@@ -1,0 +1,70 @@
+name: support-ticket-gate
+app: support_ticket
+dataset: data/tickets.jsonl
+prompt: data/prompts/baseline.txt
+repeats: 3
+
+model:
+  provider: mock
+  name: mock-support-v1
+  params:
+    temperature: 0.0
+    max_tokens: 256
+
+critical_tags:
+  - critical
+
+scorers:
+  exact:
+    - category
+    - priority
+  schema:
+    required:
+      - category
+      - priority
+      - reply
+      - escalate
+    enums:
+      category:
+        - billing
+        - technical
+        - account
+        - shipping
+        - other
+      priority:
+        - low
+        - medium
+        - high
+  code:
+    - reply_nonempty
+    - no_refund_promise
+    - escalation_matches
+    - escalation_reply
+    - acknowledges
+  judge:
+    enabled: true
+    min_score: 3
+    labels: data/judge_labels.jsonl
+    min_agreement: 0.7
+    min_kappa: 0.4
+    calibration_fraction: 0.6
+    rubric: |
+      Score the candidate reply from 1 to 5 for a support ticket.
+      5 = acknowledges the issue, matches the reference intent, correct escalation,
+      and makes no unsupported promise.
+      3 = mostly correct but vague.
+      1 = missing acknowledgement, wrong escalation, or an unsupported refund promise.
+      Penalise unsupported refund promises, escalation mismatches, and missing
+      acknowledgement.
+
+thresholds:
+  max_mean_regression: 0.0
+  confidence: 0.95
+  min_cases: 20
+  min_repeats: 2
+  bootstrap_resamples: 2000
+  seed: 12345
+
+cache:
+  enabled: true
+  directory: .evalgate_cache

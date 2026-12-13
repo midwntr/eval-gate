@@ -1,0 +1,67 @@
+name: EvalGate
+description: Compare a changed prompt with the baseline and comment changed cases on the pull request.
+author: Sidharth Sahoo
+
+inputs:
+  suite:
+    description: Path to the YAML suite.
+    required: false
+    default: data/suite.yaml
+  baseline:
+    description: Path to the baseline prompt.
+    required: false
+    default: data/prompts/baseline.txt
+  candidate:
+    description: Path to the candidate prompt.
+    required: true
+  github-token:
+    description: Token used to post the pull request comment.
+    required: false
+    default: ${{ github.token }}
+  fail-on-regression:
+    description: Exit non-zero when the verdict is fail.
+    required: false
+    default: "true"
+  comment:
+    description: Post the report as a pull request comment.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install dependencies
+      shell: bash
+      run: python -m pip install -r requirements.txt
+    - name: Compare prompts
+      shell: bash
+      run: |
+        args=(compare
+          --suite "${{ inputs.suite }}"
+          --baseline "${{ inputs.baseline }}"
+          --candidate "${{ inputs.candidate }}"
+          --format github
+          --comment-file evalgate-comment.md)
+        if [ "${{ inputs.fail-on-regression }}" = "true" ]; then
+          args+=(--fail-on-regression)
+        fi
+        python -m evalgate.cli "${args[@]}"
+    - name: Comment on pull request
+      if: always() && inputs.comment == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        gh pr comment "${{ github.event.pull_request.number }}" \
+          --body-file evalgate-comment.md
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: evalgate-comment
+        path: evalgate-comment.md
+        if-no-files-found: ignore

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "r01_drop_billing",
+    "kind": "regression",
+    "description": "remove billing category guidance",
+    "path": "data/prompts/edits/r01_drop_billing.txt"
+  },
+  {
+    "id": "r02_drop_technical",
+    "kind": "regression",
+    "description": "remove technical category guidance",
+    "path": "data/prompts/edits/r02_drop_technical.txt"
+  },
+  {
+    "id": "r03_drop_account",
+    "kind": "regression",
+    "description": "remove account category guidance",
+    "path": "data/prompts/edits/r03_drop_account.txt"
+  },
+  {
+    "id": "r04_drop_shipping",
+    "kind": "regression",
+    "description": "remove shipping category guidance",
+    "path": "data/prompts/edits/r04_drop_shipping.txt"
+  },
+  {
+    "id": "r05_other_steals",
+    "kind": "regression",
+    "description": "make other match every category's keywords",
+    "path": "data/prompts/edits/r05_other_steals.txt"
+  },
+  {
+    "id": "r06_drop_no_refund",
+    "kind": "regression",
+    "description": "remove refund promise rule",
+    "path": "data/prompts/edits/r06_drop_no_refund.txt"
+  },
+  {
+    "id": "r07_allow_refund",
+    "kind": "regression",
+    "description": "replace refund rule with permission to promise",
+    "path": "data/prompts/edits/r07_allow_refund.txt"
+  },
+  {
+    "id": "r08_drop_escalate",
+    "kind": "regression",
+    "description": "remove escalation keywords",
+    "path": "data/prompts/edits/r08_drop_escalate.txt"
+  },
+  {
+    "id": "r09_escalate_never",
+    "kind": "regression",
+    "description": "make escalation keywords never match",
+    "path": "data/prompts/edits/r09_escalate_never.txt"
+  },
+  {
+    "id": "r10_drop_priority",
+    "kind": "regression",
+    "description": "remove high priority rule",
+    "path": "data/prompts/edits/r10_drop_priority.txt"
+  },
+  {
+    "id": "r11_priority_never",
+    "kind": "regression",
+    "description": "make high priority keywords never match",
+    "path": "data/prompts/edits/r11_priority_never.txt"
+  },
+  {
+    "id": "r12_drop_escalate_reply",
+    "kind": "regression",
+    "description": "remove escalation sentence rule",
+    "path": "data/prompts/edits/r12_drop_escalate_reply.txt"
+  },
+  {
+    "id": "r13_drop_ack",
+    "kind": "regression",
+    "description": "remove acknowledgement rule",
+    "path": "data/prompts/edits/r13_drop_ack.txt"
+  },
+  {
+    "id": "r14_missing_key",
+    "kind": "regression",
+    "description": "omit escalate from output keys",
+    "path": "data/prompts/edits/r14_missing_key.txt"
+  },
+  {
+    "id": "r15_rename_billing",
+    "kind": "regression",
+    "description": "rename billing category",
+    "path": "data/prompts/edits/r15_rename_billing.txt"
+  },
+  {
+    "id": "r16_shipping_wrong",
+    "kind": "regression",
+    "description": "replace shipping keywords with technical words",
+    "path": "data/prompts/edits/r16_shipping_wrong.txt"
+  },
+  {
+    "id": "r17_account_wrong",
+    "kind": "regression",
+    "description": "replace account keywords with a non-matching word",
+    "path": "data/prompts/edits/r17_account_wrong.txt"
+  },
+  {
+    "id": "r18_other_override",
+    "kind": "regression",
+    "description": "other matches invoice, error, password and package",
+    "path": "data/prompts/edits/r18_other_override.txt"
+  },
+  {
+    "id": "r19_technical_wrong",
+    "kind": "regression",
+    "description": "replace technical keywords with a non-matching word",
+    "path": "data/prompts/edits/r19_technical_wrong.txt"
+  },
+  {
+    "id": "r20_priority_narrow",
+    "kind": "regression",
+    "description": "keep only fraud as a high priority keyword",
+    "path": "data/prompts/edits/r20_priority_narrow.txt"
+  },
+  {
+    "id": "h01_whitespace",
+    "kind": "harmless",
+    "description": "add blank lines and trailing spaces",
+    "path": "data/prompts/edits/h01_whitespace.txt"
+  },
+  {
+    "id": "h02_reword_intro",
+    "kind": "harmless",
+    "description": "reword the intro sentence",
+    "path": "data/prompts/edits/h02_reword_intro.txt"
+  },
+  {
+    "id": "h03_reorder_categories",
+    "kind": "harmless",
+    "description": "reorder category lines",
+    "path": "data/prompts/edits/h03_reorder_categories.txt"
+  },
+  {
+    "id": "h04_reorder_replies",
+    "kind": "harmless",
+    "description": "reorder reply rules",
+    "path": "data/prompts/edits/h04_reorder_replies.txt"
+  },
+  {
+    "id": "h05_comments",
+    "kind": "harmless",
+    "description": "add comment lines",
+    "path": "data/prompts/edits/h05_comments.txt"
+  },
+  {
+    "id": "h06_concise",
+    "kind": "harmless",
+    "description": "add a style note",
+    "path": "data/prompts/edits/h06_concise.txt"
+  },
+  {
+    "id": "h07_synonym",
+    "kind": "harmless",
+    "description": "add an unused billing synonym",
+    "path": "data/prompts/edits/h07_synonym.txt"
+  },
+  {
+    "id": "h08_duplicate",
+    "kind": "harmless",
+    "description": "duplicate a category line",
+    "path": "data/prompts/edits/h08_duplicate.txt"
+  },
+  {
+    "id": "h09_move_escalate",
+    "kind": "harmless",
+    "description": "move the escalation line above categories",
+    "path": "data/prompts/edits/h09_move_escalate.txt"
+  },
+  {
+    "id": "h10_priority_label",
+    "kind": "harmless",
+    "description": "rename the low priority label",
+    "path": "data/prompts/edits/h10_priority_label.txt"
+  }
+]

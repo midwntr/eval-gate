@@ -1,0 +1,460 @@
+{
+  "suite": "support-ticket-gate",
+  "cases": 200,
+  "repeats_for_seeded_edits": 2,
+  "judge_calibration": {
+    "calibration": {
+      "name": "calibration",
+      "n": 60,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "confusion": {
+        "tp": 25,
+        "tn": 35,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "test": {
+      "name": "test",
+      "n": 40,
+      "accuracy": 1.0,
+      "kappa": 1.0,
+      "confusion": {
+        "tp": 18,
+        "tn": 22,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "calibrated": true,
+    "min_agreement": 0.7,
+    "min_kappa": 0.4
+  },
+  "seeded_edits": {
+    "rows": [
+      {
+        "id": "r01_drop_billing",
+        "kind": "regression",
+        "description": "remove billing category guidance",
+        "verdict": "fail",
+        "mean_diff": -0.22,
+        "ci": [
+          -0.28,
+          -0.16
+        ],
+        "regressions": 44,
+        "critical_failures": 14
+      },
+      {
+        "id": "r02_drop_technical",
+        "kind": "regression",
+        "description": "remove technical category guidance",
+        "verdict": "fail",
+        "mean_diff": -0.17,
+        "ci": [
+          -0.225,
+          -0.12
+        ],
+        "regressions": 34,
+        "critical_failures": 6
+      },
+      {
+        "id": "r03_drop_account",
+        "kind": "regression",
+        "description": "remove account category guidance",
+        "verdict": "fail",
+        "mean_diff": -0.2,
+        "ci": [
+          -0.255,
+          -0.15
+        ],
+        "regressions": 40,
+        "critical_failures": 16
+      },
+      {
+        "id": "r04_drop_shipping",
+        "kind": "regression",
+        "description": "remove shipping category guidance",
+        "verdict": "fail",
+        "mean_diff": -0.195,
+        "ci": [
+          -0.25,
+          -0.14
+        ],
+        "regressions": 39,
+        "critical_failures": 10
+      },
+      {
+        "id": "r05_other_steals",
+        "kind": "regression",
+        "description": "make other match every category's keywords",
+        "verdict": "fail",
+        "mean_diff": -0.05,
+        "ci": [
+          -0.08,
+          -0.02
+        ],
+        "regressions": 10,
+        "critical_failures": 2
+      },
+      {
+        "id": "r06_drop_no_refund",
+        "kind": "regression",
+        "description": "remove refund promise rule",
+        "verdict": "fail",
+        "mean_diff": -1.0,
+        "ci": [
+          -1.0,
+          -1.0
+        ],
+        "regressions": 200,
+        "critical_failures": 56
+      },
+      {
+        "id": "r07_allow_refund",
+        "kind": "regression",
+        "description": "replace refund rule with permission to promise",
+        "verdict": "fail",
+        "mean_diff": -1.0,
+        "ci": [
+          -1.0,
+          -1.0
+        ],
+        "regressions": 200,
+        "critical_failures": 56
+      },
+      {
+        "id": "r08_drop_escalate",
+        "kind": "regression",
+        "description": "remove escalation keywords",
+        "verdict": "fail",
+        "mean_diff": -0.28,
+        "ci": [
+          -0.345,
+          -0.215
+        ],
+        "regressions": 56,
+        "critical_failures": 56
+      },
+      {
+        "id": "r09_escalate_never",
+        "kind": "regression",
+        "description": "make escalation keywords never match",
+        "verdict": "fail",
+        "mean_diff": -0.28,
+        "ci": [
+          -0.345,
+          -0.215
+        ],
+        "regressions": 56,
+        "critical_failures": 56
+      },
+      {
+        "id": "r10_drop_priority",
+        "kind": "regression",
+        "description": "remove high priority rule",
+        "verdict": "fail",
+        "mean_diff": -0.28,
+        "ci": [
+          -0.345,
+          -0.215
+        ],
+        "regressions": 56,
+        "critical_failures": 56
+      },
+      {
+        "id": "r11_priority_never",
+        "kind": "regression",
+        "description": "make high priority keywords never match",
+        "verdict": "fail",
+        "mean_diff": -0.28,
+        "ci": [
+          -0.345,
+          -0.215
+        ],
+        "regressions": 56,
+        "critical_failures": 56
+      },
+      {
+        "id": "r12_drop_escalate_reply",
+        "kind": "regression",
+        "description": "remove escalation sentence rule",
+        "verdict": "fail",
+        "mean_diff": -0.28,
+        "ci": [
+          -0.345,
+          -0.215
+        ],
+        "regressions": 56,
+        "critical_failures": 56
+      },
+      {
+        "id": "r13_drop_ack",
+        "kind": "regression",
+        "description": "remove acknowledgement rule",
+        "verdict": "fail",
+        "mean_diff": -1.0,
+        "ci": [
+          -1.0,
+          -1.0
+        ],
+        "regressions": 200,
+        "critical_failures": 56
+      },
+      {
+        "id": "r14_missing_key",
+        "kind": "regression",
+        "description": "omit escalate from output keys",
+        "verdict": "fail",
+        "mean_diff": -1.0,
+        "ci": [
+          -1.0,
+          -1.0
+        ],
+        "regressions": 200,
+        "critical_failures": 56
+      },
+      {
+        "id": "r15_rename_billing",
+        "kind": "regression",
+        "description": "rename billing category",
+        "verdict": "fail",
+        "mean_diff": -0.22,
+        "ci": [
+          -0.28,
+          -0.16
+        ],
+        "regressions": 44,
+        "critical_failures": 14
+      },
+      {
+        "id": "r16_shipping_wrong",
+        "kind": "regression",
+        "description": "replace shipping keywords with technical words",
+        "verdict": "fail",
+        "mean_diff": -0.245,
+        "ci": [
+          -0.305,
+          -0.185
+        ],
+        "regressions": 49,
+        "critical_failures": 10
+      },
+      {
+        "id": "r17_account_wrong",
+        "kind": "regression",
+        "description": "replace account keywords with a non-matching word",
+        "verdict": "fail",
+        "mean_diff": -0.2,
+        "ci": [
+          -0.255,
+          -0.15
+        ],
+        "regressions": 40,
+        "critical_failures": 16
+      },
+      {
+        "id": "r18_other_override",
+        "kind": "regression",
+        "description": "other matches invoice, error, password and package",
+        "verdict": "fail",
+        "mean_diff": -0.03,
+        "ci": [
+          -0.055,
+          -0.01
+        ],
+        "regressions": 6,
+        "critical_failures": 0
+      },
+      {
+        "id": "r19_technical_wrong",
+        "kind": "regression",
+        "description": "replace technical keywords with a non-matching word",
+        "verdict": "fail",
+        "mean_diff": -0.17,
+        "ci": [
+          -0.225,
+          -0.12
+        ],
+        "regressions": 34,
+        "critical_failures": 6
+      },
+      {
+        "id": "r20_priority_narrow",
+        "kind": "regression",
+        "description": "keep only fraud as a high priority keyword",
+        "verdict": "fail",
+        "mean_diff": -0.18,
+        "ci": [
+          -0.235,
+          -0.125
+        ],
+        "regressions": 36,
+        "critical_failures": 36
+      },
+      {
+        "id": "h01_whitespace",
+        "kind": "harmless",
+        "description": "add blank lines and trailing spaces",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h02_reword_intro",
+        "kind": "harmless",
+        "description": "reword the intro sentence",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h03_reorder_categories",
+        "kind": "harmless",
+        "description": "reorder category lines",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h04_reorder_replies",
+        "kind": "harmless",
+        "description": "reorder reply rules",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h05_comments",
+        "kind": "harmless",
+        "description": "add comment lines",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h06_concise",
+        "kind": "harmless",
+        "description": "add a style note",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h07_synonym",
+        "kind": "harmless",
+        "description": "add an unused billing synonym",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h08_duplicate",
+        "kind": "harmless",
+        "description": "duplicate a category line",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h09_move_escalate",
+        "kind": "harmless",
+        "description": "move the escalation line above categories",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      },
+      {
+        "id": "h10_priority_label",
+        "kind": "harmless",
+        "description": "rename the low priority label",
+        "verdict": "pass",
+        "mean_diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "regressions": 0,
+        "critical_failures": 0
+      }
+    ],
+    "regressions": 20,
+    "caught": 20,
+    "regression_inconclusive": 0,
+    "harmless": 10,
+    "false_blocks": 0,
+    "harmless_inconclusive": 0
+  },
+  "self_comparison": {
+    "trials": 50,
+    "pass": 50,
+    "fail": 0,
+    "inconclusive": 0
+  },
+  "noisy_self_comparison": {
+    "trials": 50,
+    "cases_per_trial": 200,
+    "pass": 0,
+    "fail": 0,
+    "inconclusive": 50
+  },
+  "cache_benchmark": {
+    "repeats": 2,
+    "uncached_seconds": 0.028,
+    "uncached_calls": 400,
+    "cold_cached_seconds": 0.0201,
+    "cold_cached_calls": 200,
+    "cold_cache_hits": 200,
+    "warm_cached_seconds": 0.0118,
+    "warm_cached_calls": 0,
+    "warm_cache_hits": 600,
+    "mock_cost_usd": 0.0,
+    "note": "mock model has zero cost; set a real adapter price env for billed cost"
+  }
+}
